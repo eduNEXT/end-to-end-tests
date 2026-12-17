@@ -26,7 +26,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "install:browsers": "playwright install --with-deps",
-    "check": "npm run typecheck && npm run lint && npm run format:check"
+    "check": "npm run typecheck && npm run lint && npm run format:check",
+    "test:soa:login": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-login",
+    "test:soa:learner": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-learner"
   },
   "keywords": [
     "openedx",

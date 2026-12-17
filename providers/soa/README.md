@@ -39,3 +39,26 @@ branded 404 before using these cases as release evidence. Where SSO protects
 the legacy chrome, use a dedicated test identity through the suite's auth
 extension before enabling those browser cases for that environment. Signed-in
 Learning, Studio, enrollment and certificate journeys require separate coverage.
+
+## Interactive SSO
+
+Connect to the VPN and set the SOA pre LMS and Apps URLs in the existing
+`.env`. Set `COURSE_KEY` to a published course where your dedicated SOA test
+learner is already enrolled. If Learning uses a separate origin or path, set
+`LEARNING_MFE_URL` to its base URL.
+
+```sh
+npm run test:soa:login
+npm run test:soa:learner
+```
+
+The first command opens Chromium on the Learning course and lets you complete
+SSO and MFA in the browser. It saves the session after the course home loads
+and the LMS confirms the signed-in user. The state for that LMS is stored in
+the gitignored `.private/soa/` directory. Keep it local because it contains
+session cookies. The interactive project runs without screenshots, traces, or
+video.
+
+The second command opens the enrolled course in a fresh context using that
+state. It covers the course-home portion of ACC-01. Run `test:soa:login`
+again if the session expires or you change environments.
