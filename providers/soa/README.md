@@ -1,0 +1,41 @@
+# SOA Verawood UAT tests
+
+These Playwright specs cover the first set of SOA customizations from the
+[Verawood UAT plan](https://docs.google.com/spreadsheets/d/1_BECVdWDPEz7Cg2SOwwmFB0h7ptL3k1R87Q_M_PQ-LQ/edit?gid=865292303#gid=865292303)
+and the [SOA migration backlog](https://github.com/eduNEXT/soa-migration-backlog/issues/15).
+The Playwright reports carry the same case IDs as `soa_uat_id` annotations.
+
+## Run against SOA
+
+Use the normal repo-root `.env` for the target. Set `LMS_BASE_URL` and
+`APPS_BASE_URL` to the SOA environment, and keep existing entries if
+`CUSTOM_TEST_DIRS` already contains other paths.
+
+```dotenv
+CUSTOM_TEST_DIRS=providers/soa
+```
+
+Set `COURSE_KEY` to the key of a published SOA test course to include LYF-07.
+No test account is needed for these specs.
+
+```sh
+npx playwright test --project=smoke/providers-soa --project=regression/providers-soa
+```
+
+Add `--list` to check discovery without contacting the target.
+
+## First-pass coverage
+
+| UAT IDs                | Assertions                                                                                                                                                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SOA-17-01, SOA-24-02   | The public Learning configuration exposes SOA desktop and mobile logos, the favicon, and the approved marketing and app origins.                           |
+| LYF-06, LYF-07, LYF-08 | LMS redirect responses send users to the marketing site, catalog, course About destination and programs dashboard. Requests stop at the redirect response. |
+| LYF-01, LYF-14, LYF-15 | Legacy desktop and mobile branding, mobile menu interaction, and legal, support and representative social links.                                           |
+| LYF-03, LYF-23         | Legacy LMS typography, webfont loading and header/footer stylesheets. The color palette and MFE assets still need coverage on signed-in pages.             |
+
+The browser cases tentatively use the LMS's legacy 404 document because the
+public root redirects to the marketing site. Confirm that the target serves the
+branded 404 before using these cases as release evidence. Where SSO protects
+the legacy chrome, use a dedicated test identity through the suite's auth
+extension before enabling those browser cases for that environment. Signed-in
+Learning, Studio, enrollment and certificate journeys require separate coverage.
