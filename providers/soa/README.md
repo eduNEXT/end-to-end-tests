@@ -102,6 +102,10 @@ for example:
 npx playwright test --config=providers/soa/playwright.learner.config.ts --project=soa-studio --grep @soa-uat
 ```
 
+Browser tests attach a screenshot to the HTML report at the end of each test,
+including passing tests. Screenshot files are also available under
+`test-results/soa-learner/`.
+
 These checks reuse the saved session and the course in `COURSE_KEY`. The
 Studio checks also require access to edit that course.
 

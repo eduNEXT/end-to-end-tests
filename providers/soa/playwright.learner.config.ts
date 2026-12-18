@@ -9,6 +9,7 @@ export default defineConfig({
   ...ssoConfig,
   workers: resolveWorkerCount(Boolean(process.env.CI)),
   outputDir: '../../test-results/soa-learner',
+  use: { ...ssoConfig.use, screenshot: 'on' },
   reporter: [
     ['list'],
     ['html', { outputFolder: path.resolve(__dirname, '../../playwright-report'), open: 'never' }],
