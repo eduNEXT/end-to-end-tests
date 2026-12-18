@@ -30,7 +30,8 @@
     "test:soa:login": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-login",
     "test:soa:learner": "playwright test --config=providers/soa/playwright.learner.config.ts --project=soa-learner --grep @soa-course-access",
     "test:soa:login:studio": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-login-studio",
-    "test:soa:enrolled": "playwright test --config=providers/soa/playwright.learner.config.ts --project=soa-learner --grep @soa-enrolled"
+    "test:soa:enrolled": "playwright test --config=providers/soa/playwright.learner.config.ts --project=soa-learner --grep @soa-enrolled",
+    "test:soa:uat": "playwright test --config=providers/soa/playwright.learner.config.ts --project=soa-learner --project=soa-studio --grep @soa-uat"
   },
   "keywords": [
     "openedx",

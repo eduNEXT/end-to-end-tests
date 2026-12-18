@@ -85,3 +85,35 @@ confirms the signed-in user. This command can capture a session before
 grants access to Learning, set the course key and run
 `npm run test:soa:learner`. Both login commands replace the saved session for
 the same LMS.
+
+## Authenticated Learning and Studio UAT
+
+After capturing the session through Studio, run the UAT checks:
+
+```sh
+npm run test:soa:uat
+npm run report
+```
+
+Use the same configuration with a single project to select one surface,
+for example:
+
+```sh
+npx playwright test --config=providers/soa/playwright.learner.config.ts --project=soa-studio --grep @soa-uat
+```
+
+These checks reuse the saved session and the course in `COURSE_KEY`. The
+Studio checks also require access to edit that course.
+
+| UAT IDs                        | Coverage in the authenticated run                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| LYF-01, LYF-02, LYF-14, LYF-15 | Learning desktop and mobile navigation and legal links. Studio course editor header, footer and mobile logo.   |
+| LYF-03, LYF-23                 | Learning primary brand token, font family and stylesheets.                                                     |
+| LYF-04, LYF-17, LYF-18, LYF-19 | Course outline and progress render, selected legacy links are absent, and the mobile outline opens on request. |
+| LYF-21, LYF-22, SOA-24-04      | Learning GTM container, current cookie locale and profiling script preload.                                    |
+| CER-05                         | The signed-in LMS endpoint returns the resolved certificate completion rule.                                   |
+
+The checks cover only the referenced portions of each UAT case. The separate
+`test:soa:enrolled` command still covers the enrolled course-home portion of
+ACC-01. Portal redirects, SSO and logout journeys, certificate issuance and DNI,
+and cases that require a graded or licensed course fixture are outside this run.

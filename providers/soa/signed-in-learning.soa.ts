@@ -1,29 +1,16 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 import { fetchCourseMetadata } from '../../src/api';
-import { isUsableStateFile } from '../../src/auth';
 import { getConfig } from '../../src/config';
 import { CourseOutlinePage } from '../../src/pages/lms/course-home/course-outline.page';
 
-import { configuredCourseKey, requireLearnerSession, sessionFile } from './session';
-
-const learner = test.extend({
-  // oxlint-disable-next-line no-empty-pattern
-  storageState: async ({}, use) => {
-    const file = sessionFile(getConfig());
-    if (!isUsableStateFile(file)) {
-      throw new Error(
-        'No saved SOA learner session. Run npm run test:soa:login or npm run test:soa:login:studio first.',
-      );
-    }
-    await use(file);
-  },
-});
+import { authenticated } from './authenticated-fixtures';
+import { configuredCourseKey, requireLearnerSession } from './session';
 
 const accessScenarios = [
   {
     title: 'opens the SOA course with the saved session',
-    details: { tag: '@soa-course-access' },
+    details: { tag: ['@soa-course-access', '@soa-uat'] },
     expectedMetadata: { course_access: { has_access: true } },
   },
   {
@@ -37,7 +24,7 @@ const accessScenarios = [
 ];
 
 for (const { title, details, expectedMetadata } of accessScenarios) {
-  learner(title, details, async ({ page }) => {
+  authenticated(title, details, async ({ page }) => {
     const config = getConfig();
     const courseKey = configuredCourseKey(config);
     const course = new CourseOutlinePage(page, config);

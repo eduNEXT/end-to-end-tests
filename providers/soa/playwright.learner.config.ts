@@ -1,10 +1,13 @@
 import { defineConfig } from '@playwright/test';
 import path from 'node:path';
 
+import { resolveWorkerCount } from '../../src/config';
+
 import ssoConfig from './playwright.sso.config';
 
 export default defineConfig({
   ...ssoConfig,
+  workers: resolveWorkerCount(Boolean(process.env.CI)),
   outputDir: '../../test-results/soa-learner',
   reporter: [
     ['list'],
@@ -13,7 +16,11 @@ export default defineConfig({
   projects: [
     {
       name: 'soa-learner',
-      testMatch: 'signed-in-learning.soa.ts',
+      testMatch: ['signed-in-learning.soa.ts', 'learning-uat.soa.ts'],
+    },
+    {
+      name: 'soa-studio',
+      testMatch: 'studio-uat.soa.ts',
     },
   ],
 });
