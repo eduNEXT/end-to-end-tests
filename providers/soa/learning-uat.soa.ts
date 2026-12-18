@@ -1,5 +1,4 @@
 import { expect } from '@playwright/test';
-import { z } from 'zod';
 
 import {
   COURSEWARE_SELECTORS,
@@ -17,11 +16,6 @@ import { configuredCourseKey } from './session';
 
 const soaAssets = 'https://assets.santanderopenacademy.com';
 const outlineUnitLink = 'main a[href*="/block-v1:"]';
-const certificateRule = z.object({
-  enabled: z.boolean(),
-  completion_percentage: z.number().min(0).max(1),
-});
-
 const learning = authenticated.extend<{
   course: { config: AppConfig; courseKey: string; outline: CourseOutlinePage };
 }>({
@@ -167,21 +161,6 @@ learning.describe('SOA Learning UAT', { tag: '@soa-uat' }, () => {
       await expect(
         page.locator('script[src="https://www.googletagmanager.com/gtm.js?id=GTM-NMHSPC8"]'),
       ).toHaveCount(1);
-    },
-  );
-
-  authenticated(
-    'returns the resolved certificate completion rule for the course',
-    { tag: '@soa-uat', annotation: { type: 'soa_uat_id', description: 'CER-05' } },
-    async ({ request }) => {
-      const config = getConfig();
-      const courseKey = configuredCourseKey(config);
-      const path = `/platform-plugin-soa/api/v1/courses/${courseKey}/certificate-completion/`;
-      const response = await request.get(new URL(path, config.baseUrls.lms).href, {
-        maxRedirects: 0,
-      });
-      expect(response.status()).toBe(200);
-      expect(certificateRule.safeParse(await response.json()).success).toBe(true);
     },
   );
 });

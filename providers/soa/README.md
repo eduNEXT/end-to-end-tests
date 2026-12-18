@@ -121,3 +121,29 @@ The checks cover only the referenced portions of each UAT case. The separate
 `test:soa:enrolled` command still covers the enrolled course-home portion of
 ACC-01. Portal redirects, SSO and logout journeys, certificate issuance and DNI,
 and cases that require a graded or licensed course fixture are outside this run.
+
+### Full UAT inventory
+
+The authenticated report includes the [108-case migration inventory](https://github.com/eduNEXT/soa-migration-backlog/issues/15).
+Each case appears in an executable check, the pending plan, or both when a
+check covers only part of the original case.
+
+```sh
+npm run test:soa:pending
+npm run report
+```
+
+This command generates an offline report for the cases marked **Pending** or
+**Partial coverage**. Expand a case to see its UAT ID, its source Markdown and
+the prerequisites for the remaining checks. Playwright lists these entries as
+skipped. Run `npm run test:soa:uat` to include the executable Learning and
+Studio checks with the pending entries in a single report.
+
+The executable checks also cover the encoded Learning unit route (ACC-06),
+browser language cookie restoration (SOA-22-01), certificate rule responses
+(CER-05), LMS and Studio cookie flags (part of SEG-01), and the LMS and Studio
+health endpoints (part of SOA-26-07).
+
+Use an active saved Studio session for authenticated checks. A successful
+anonymous check or an offline report does not imply that the authenticated
+checks have run.

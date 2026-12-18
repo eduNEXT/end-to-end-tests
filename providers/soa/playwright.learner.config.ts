@@ -17,11 +17,16 @@ export default defineConfig({
   projects: [
     {
       name: 'soa-learner',
-      testMatch: ['signed-in-learning.soa.ts', 'learning-uat.soa.ts'],
+      testMatch: ['signed-in-learning.soa.ts', 'learning-uat.soa.ts', 'learner-contracts.soa.ts'],
     },
     {
       name: 'soa-studio',
       testMatch: 'studio-uat.soa.ts',
+    },
+    {
+      name: 'soa-pending',
+      testMatch: 'pending-uat.soa.ts',
+      use: { screenshot: 'off' },
     },
   ],
 });
