@@ -3,14 +3,14 @@ import { expect } from '@playwright/test';
 import { fetchStudioUsername } from '../../src/api';
 import { getConfig, VIEWPORTS, viewportUse } from '../../src/config';
 
-import { authenticated } from './authenticated-fixtures';
+import { authenticated, authenticatedMfe } from './authenticated-fixtures';
 import { desktopHeader, footer, mobileHeader } from './fixtures';
 import { configuredCourseKey } from './session';
 
 // Authoring's main bundle can take close to 30 seconds on a cold VPN load.
 const authoringNavigationTimeout = 45_000;
 
-const studio = authenticated.extend<{ authoringCourse: string }>({
+const studio = authenticatedMfe.extend<{ authoringCourse: string }>({
   // oxlint-disable-next-line no-empty-pattern
   authoringCourse: async ({}, use) => {
     const config = getConfig();
@@ -21,7 +21,7 @@ const studio = authenticated.extend<{ authoringCourse: string }>({
   },
 });
 
-studio('reuses the saved Studio session', { tag: '@soa-uat' }, async ({ request }) => {
+authenticated('reuses the saved Studio session', { tag: '@soa-uat' }, async ({ request }) => {
   expect(await fetchStudioUsername(request, getConfig())).not.toBe('');
 });
 

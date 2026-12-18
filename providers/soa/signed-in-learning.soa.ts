@@ -4,8 +4,8 @@ import { fetchCourseMetadata } from '../../src/api';
 import { getConfig } from '../../src/config';
 import { CourseOutlinePage } from '../../src/pages/lms/course-home/course-outline.page';
 
-import { authenticated } from './authenticated-fixtures';
-import { configuredCourseKey, requireLearnerSession } from './session';
+import { authenticatedMfe } from './authenticated-fixtures';
+import { configuredCourseKey } from './session';
 
 const accessScenarios = [
   {
@@ -24,12 +24,11 @@ const accessScenarios = [
 ];
 
 for (const { title, details, expectedMetadata } of accessScenarios) {
-  authenticated(title, details, async ({ page }) => {
+  authenticatedMfe(title, details, async ({ page }) => {
     const config = getConfig();
     const courseKey = configuredCourseKey(config);
     const course = new CourseOutlinePage(page, config);
 
-    await requireLearnerSession(page.request, config);
     await course.gotoHome(courseKey);
     await expect(page).toHaveURL(course.url(courseKey));
     await expect(course.courseTabs.first()).toBeVisible();

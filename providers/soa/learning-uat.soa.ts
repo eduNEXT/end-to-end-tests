@@ -10,13 +10,13 @@ import {
 import { CourseOutlinePage } from '../../src/pages/lms/course-home/course-outline.page';
 import { ProgressPage } from '../../src/pages/lms/course-home/progress.page';
 
-import { authenticated } from './authenticated-fixtures';
+import { authenticatedMfe } from './authenticated-fixtures';
 import { desktopHeader, footer, mobileHeader } from './fixtures';
 import { configuredCourseKey } from './session';
 
 const soaAssets = 'https://assets.santanderopenacademy.com';
 const outlineUnitLink = 'main a[href*="/block-v1:"]';
-const learning = authenticated.extend<{
+const learning = authenticatedMfe.extend<{
   course: { config: AppConfig; courseKey: string; outline: CourseOutlinePage };
 }>({
   course: async ({ page }, use) => {

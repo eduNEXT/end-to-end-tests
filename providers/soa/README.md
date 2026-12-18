@@ -144,6 +144,8 @@ browser language cookie restoration (SOA-22-01), certificate rule responses
 (CER-05), LMS and Studio cookie flags (part of SEG-01), and the LMS and Studio
 health endpoints (part of SOA-26-07).
 
-Use an active saved Studio session for authenticated checks. A successful
-anonymous check or an offline report does not imply that the authenticated
-checks have run.
+Use a fresh saved Studio session for authenticated checks. If the LMS
+session check returns HTTP 401, the affected browser tests appear as skipped
+with instructions to run `npm run test:soa:login:studio` again. Studio's
+separate session, anonymous checks and the pending inventory can still be
+reported.

@@ -11,8 +11,8 @@ import { newCleanRequestContext } from '../../src/auth';
 import { getConfig, getRunId, type AppConfig } from '../../src/config';
 import { CourseOutlinePage } from '../../src/pages/lms/course-home/course-outline.page';
 
-import { authenticated } from './authenticated-fixtures';
-import { configuredCourseKey, requireLearnerSession } from './session';
+import { authenticatedMfe } from './authenticated-fixtures';
+import { configuredCourseKey } from './session';
 
 const languageCookie = 'openedx-language-preference';
 const preferenceKey = 'pref-lang';
@@ -28,13 +28,12 @@ function certificateRuleUrl(config: AppConfig, courseKey: string): string {
 }
 
 test.describe('SOA learner API and session checks', { tag: '@soa-uat' }, () => {
-  authenticated(
+  authenticatedMfe(
     'returns the authenticated certificate rule and distinguishes an unknown course',
     { annotation: { type: 'soa_uat_id', description: 'CER-05' } },
     async ({ request }) => {
       const config = getConfig();
       const courseKey = configuredCourseKey(config);
-      await requireLearnerSession(request, config);
 
       const response = await request.get(certificateRuleUrl(config, courseKey), {
         maxRedirects: 0,
@@ -67,7 +66,7 @@ test.describe('SOA learner API and session checks', { tag: '@soa-uat' }, () => {
     },
   );
 
-  authenticated(
+  authenticatedMfe(
     'opens the same unit with an encoded course identifier',
     { annotation: { type: 'soa_uat_id', description: 'ACC-06' } },
     async ({ page }) => {
@@ -97,7 +96,7 @@ test.describe('SOA learner API and session checks', { tag: '@soa-uat' }, () => {
     },
   );
 
-  authenticated(
+  authenticatedMfe(
     'restores a stale browser language cookie from the saved preference',
     { annotation: { type: 'soa_uat_id', description: 'SOA-22-01' } },
     async ({ page }) => {
@@ -132,7 +131,7 @@ test.describe('SOA learner API and session checks', { tag: '@soa-uat' }, () => {
     },
   );
 
-  authenticated(
+  authenticatedMfe(
     'uses secure LMS and Studio session cookies',
     { annotation: { type: 'soa_uat_id', description: 'SEG-01' } },
     async ({ context }) => {
