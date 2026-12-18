@@ -3,13 +3,14 @@ import { z } from 'zod';
 
 import {
   fetchCourseMetadata,
+  fetchCourseOutline,
   fetchCsrfToken,
   fetchPreferences,
   fetchSignedInUsername,
 } from '../../src/api';
 import { newCleanRequestContext } from '../../src/auth';
 import { getConfig, getRunId, type AppConfig } from '../../src/config';
-import { CourseOutlinePage } from '../../src/pages/lms/course-home/course-outline.page';
+import { UnitPage } from '../../src/pages/lms/courseware/unit.page';
 
 import { authenticatedMfe } from './authenticated-fixtures';
 import { configuredCourseKey } from './session';
@@ -72,26 +73,21 @@ test.describe('SOA learner API and session checks', { tag: '@soa-uat' }, () => {
     async ({ page }) => {
       const config = getConfig();
       const courseKey = configuredCourseKey(config);
-      const outline = new CourseOutlinePage(page, config);
-      await outline.gotoHome(courseKey);
-      const href = await page.locator('main a[href*="/block-v1:"]').first().getAttribute('href');
-      const unit = new URL(href ?? '', page.url());
-      expect(unit.origin).toBe(new URL(config.mfeUrls.learning).origin);
-      const segments = unit.pathname.split('/');
-      const courseSegment = segments.findIndex(
-        (segment) => decodeURIComponent(segment) === courseKey,
-      );
-      expect(courseSegment, 'Unit link includes the configured course key').toBeGreaterThan(0);
-      segments[courseSegment] = encodeURIComponent(courseKey);
-      unit.pathname = segments.join('/');
+      const username = await fetchSignedInUsername(page.request, config);
+      const outline = await fetchCourseOutline(page.request, config, courseKey, username);
+      const [unit] = outline.units;
+      if (!unit) throw new Error('Set COURSE_KEY to a course with a visible unit for ACC-06.');
 
-      await page.goto(unit.href);
-      await expect(page.locator('iframe#unit-iframe')).toBeVisible();
+      // Use the vertical's full route. Outline links can stop at the subsection
+      // and let Learning choose the first unit.
+      const unitPage = new UnitPage(page, config);
+      const expected = new URL(unitPage.url(courseKey, unit.sequentialId, unit.id));
+      const encoded = unitPage.url(encodeURIComponent(courseKey), unit.sequentialId, unit.id);
+
+      await page.goto(encoded);
+      await expect(unitPage.iframe).toBeVisible();
       await expect(page).toHaveURL(
-        (url) =>
-          url.origin === unit.origin &&
-          url.pathname.split('/')[courseSegment] === courseKey &&
-          decodeURIComponent(url.pathname) === decodeURIComponent(unit.pathname),
+        (url) => url.origin === expected.origin && url.pathname === expected.pathname,
       );
     },
   );

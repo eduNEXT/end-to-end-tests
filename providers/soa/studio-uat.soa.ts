@@ -7,9 +7,6 @@ import { authenticated, authenticatedMfe } from './authenticated-fixtures';
 import { desktopHeader, footer, mobileHeader } from './fixtures';
 import { configuredCourseKey } from './session';
 
-// Authoring's main bundle can take close to 30 seconds on a cold VPN load.
-const authoringNavigationTimeout = 45_000;
-
 const studio = authenticatedMfe.extend<{ authoringCourse: string }>({
   // oxlint-disable-next-line no-empty-pattern
   authoringCourse: async ({}, use) => {
@@ -37,10 +34,7 @@ studio.describe('SOA Studio Authoring UAT', { tag: '@soa-uat' }, () => {
       ],
     },
     async ({ page, authoringCourse }) => {
-      await page.goto(authoringCourse, {
-        waitUntil: 'domcontentloaded',
-        timeout: authoringNavigationTimeout,
-      });
+      await page.goto(authoringCourse, { waitUntil: 'domcontentloaded' });
       await expect(page).toHaveURL(authoringCourse);
       const header = page.locator(desktopHeader);
       await expect(header).toBeVisible();
@@ -61,10 +55,7 @@ studio.describe('SOA Studio Authoring on mobile', { tag: '@soa-uat' }, () => {
     'shows the SOA mobile logo in the course editor',
     { annotation: { type: 'soa_uat_id', description: 'LYF-02' } },
     async ({ page, authoringCourse }) => {
-      await page.goto(authoringCourse, {
-        waitUntil: 'domcontentloaded',
-        timeout: authoringNavigationTimeout,
-      });
+      await page.goto(authoringCourse, { waitUntil: 'domcontentloaded' });
       await expect(page).toHaveURL(authoringCourse);
       const header = page.locator(mobileHeader);
       await expect(header).toBeVisible();
