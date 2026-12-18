@@ -28,8 +28,9 @@
     "install:browsers": "playwright install --with-deps",
     "check": "npm run typecheck && npm run lint && npm run format:check",
     "test:soa:login": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-login",
-    "test:soa:learner": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-learner",
-    "test:soa:login:studio": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-login-studio"
+    "test:soa:learner": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-learner --grep @soa-course-access",
+    "test:soa:login:studio": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-login-studio",
+    "test:soa:enrolled": "playwright test --config=providers/soa/playwright.sso.config.ts --project=soa-learner --grep @soa-enrolled"
   },
   "keywords": [
     "openedx",

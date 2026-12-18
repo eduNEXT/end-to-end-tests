@@ -43,8 +43,8 @@ Learning, Studio, enrollment and certificate journeys require separate coverage.
 ## Interactive SSO
 
 Connect to the VPN and set the SOA pre LMS and Apps URLs in the existing
-`.env`. Set `COURSE_KEY` to a published course where your dedicated SOA test
-learner is already enrolled. If Learning uses a separate origin or path, set
+`.env`. Set `COURSE_KEY` to a published course that your dedicated SOA test
+learner can open. If Learning uses a separate origin or path, set
 `LEARNING_MFE_URL` to its base URL.
 
 ```sh
@@ -59,9 +59,12 @@ the gitignored `.private/soa/` directory. Keep it local because it contains
 session cookies. The interactive project runs without screenshots, traces, or
 video.
 
-The second command opens the enrolled course in a fresh context using that
-state. It covers the course-home portion of ACC-01. Run `test:soa:login`
-again if the session expires or you change environments.
+The second command opens the configured course using the saved session
+and checks the LMS access decision. For the course-home portion of ACC-01,
+use a learner enrolled in the course set in `COURSE_KEY` and run
+`npm run test:soa:enrolled`. That case also requires the LMS to report an
+active enrollment. Renew the saved session if it expires or you change
+environments.
 
 ### Optional Studio entry point
 
@@ -75,6 +78,6 @@ npm run test:soa:login:studio
 This opens Chromium at Studio's `/login` and saves the session after Studio
 confirms the signed-in user. This command can capture a session before
 `COURSE_KEY` is set. When you are ready to check whether the Studio login also
-grants access to Learning, set the enrolled course key and run
+grants access to Learning, set the course key and run
 `npm run test:soa:learner`. Both login commands replace the saved session for
 the same LMS.

@@ -37,7 +37,7 @@ export async function saveSession(
   persistStorageState(session, sessionFile(config));
 }
 
-export function enrolledCourseKey(config: AppConfig): string {
+export function configuredCourseKey(config: AppConfig): string {
   if (!config.courseKey) {
     throw new Error('Set COURSE_KEY in .env to a SOA course the test learner can open.');
   }
