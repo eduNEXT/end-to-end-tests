@@ -30,6 +30,7 @@
     "tests/**/*.ts",
     "plugins/**/*.ts",
     "examples/**/*.ts",
+    "providers/soa/**/*.ts",
     "playwright.config.ts",
     "playwright.projects.ts",
     "merge.config.ts"
