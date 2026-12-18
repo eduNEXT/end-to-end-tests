@@ -28,9 +28,5 @@ export default defineConfig({
       timeout: interactiveSsoTimeout,
       use: { headless: false },
     },
-    {
-      name: 'soa-learner',
-      testMatch: 'signed-in-learning.soa.ts',
-    },
   ],
 });

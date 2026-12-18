@@ -66,6 +66,10 @@ use a learner enrolled in the course set in `COURSE_KEY` and run
 active enrollment. Renew the saved session if it expires or you change
 environments.
 
+After a Learning run, `npm run report` opens the HTML report for the latest
+Playwright run in `playwright-report/`. The report covers the checks that ran in
+that invocation.
+
 ### Optional Studio entry point
 
 Set `CMS_BASE_URL=https://studio.learning.pre.universia.net` in `.env` for
