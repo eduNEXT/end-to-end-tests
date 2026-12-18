@@ -62,3 +62,19 @@ video.
 The second command opens the enrolled course in a fresh context using that
 state. It covers the course-home portion of ACC-01. Run `test:soa:login`
 again if the session expires or you change environments.
+
+### Optional Studio entry point
+
+Set `CMS_BASE_URL=https://studio.learning.pre.universia.net` in `.env` for
+SOA pre and run:
+
+```sh
+npm run test:soa:login:studio
+```
+
+This opens Chromium at Studio's `/login` and saves the session after Studio
+confirms the signed-in user. This command can capture a session before
+`COURSE_KEY` is set. When you are ready to check whether the Studio login also
+grants access to Learning, set the enrolled course key and run
+`npm run test:soa:learner`. Both login commands replace the saved session for
+the same LMS.

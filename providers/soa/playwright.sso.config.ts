@@ -23,6 +23,12 @@ export default defineConfig({
       use: { headless: false },
     },
     {
+      name: 'soa-login-studio',
+      testMatch: 'capture-studio-session.soa.ts',
+      timeout: interactiveSsoTimeout,
+      use: { headless: false },
+    },
+    {
       name: 'soa-learner',
       testMatch: 'signed-in-learning.soa.ts',
     },

@@ -1,8 +1,9 @@
-import type { APIRequestContext } from '@playwright/test';
+import type { APIRequestContext, BrowserContext } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 import { fetchSignedInUsername } from '../../src/api';
+import { assertAuthCookiesPresent, persistStorageState } from '../../src/auth';
 import { type AppConfig } from '../../src/config';
 
 export const sessionDirectory = path.resolve('.private', 'soa');
@@ -13,8 +14,27 @@ export function sessionFile(config: AppConfig): string {
   return path.join(sessionDirectory, `${scheme}-${hostname}${port ? `-${port}` : ''}.json`);
 }
 
-export async function prepareSessionDirectory(): Promise<void> {
+export async function saveSession(
+  context: BrowserContext,
+  config: AppConfig,
+  studioOrigin?: string,
+): Promise<void> {
+  const origins = [
+    config.baseUrls.lms,
+    config.baseUrls.apps,
+    new URL(config.mfeUrls.learning).origin,
+  ];
+  if (studioOrigin) origins.push(studioOrigin);
+
+  const state = await context.storageState();
+  const session = {
+    cookies: await context.cookies(origins),
+    origins: state.origins.filter(({ origin }) => origins.includes(origin)),
+  };
+  if (!studioOrigin) assertAuthCookiesPresent(session, config);
+
   await mkdir(sessionDirectory, { recursive: true, mode: 0o700 });
+  persistStorageState(session, sessionFile(config));
 }
 
 export function enrolledCourseKey(config: AppConfig): string {
@@ -34,7 +54,7 @@ export async function requireLearnerSession(
     }
   } catch {
     throw new Error(
-      'The LMS could not verify the SOA session. Check VPN access and run npm run test:soa:login to sign in again.',
+      'The LMS could not verify the SOA session. Check VPN access and sign in again if the session expired. A Studio session can be valid even when Learning needs a separate login.',
     );
   }
 }
